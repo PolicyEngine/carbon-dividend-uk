@@ -13,48 +13,6 @@ The analysis examines how different carbon tax rates (£100/tonne and £200/tonn
 - Higher carbon tax rates (£200/tonne) produce both larger gains for winners and larger losses for losers
 - The policy has regressive elements, with the poorest households facing the most extreme impacts
 
-## Repository Structure
-
-```
-carbon-dividend-uk/
-│
-├── carbon_dividend_analysis.py         # Single scenario analysis (deprecated)
-├── carbon_dividend_analysis2.py        # Original single-year analysis
-├── carbon_dividend_analysis_multi.py   # Multi-scenario comparison analysis
-├── carbon_dividend_analysis_report.md  # Comprehensive analysis report
-├── carbon_dividend_results.md          # Detailed results tables
-├── carbon_dividend_analysis.ipynb      # Jupyter notebook for exploration
-└── *.png                               # Generated visualisation charts
-```
-
-## Installation
-
-### Prerequisites
-
-- Python 3.10+ (tested with Python 3.13)
-- Anaconda or Miniconda (recommended)
-
-### Setup
-
-1. Clone the repository:
-```bash
-git clone https://github.com/yourusername/carbon-dividend-uk.git
-cd carbon-dividend-uk
-```
-
-2. Create and activate a conda environment:
-```bash
-conda create -n carbon-dividend python=3.13
-conda activate carbon-dividend
-```
-
-3. Install required packages:
-```bash
-pip install policyengine-uk pandas plotly kaleido==0.2.1
-```
-
-Note: Use kaleido version 0.2.1 for compatibility with the current plotly version.
-
 ## Usage
 
 ### Running the Multi-Scenario Analysis
@@ -62,7 +20,7 @@ Note: Use kaleido version 0.2.1 for compatibility with the current plotly versio
 To generate analysis for all four scenarios (2026-27 and 2027-28, £100/tonne and £200/tonne):
 
 ```bash
-python carbon_dividend_analysis_multi.py
+python carbon_dividend_analysis.py
 ```
 
 This will:
@@ -71,25 +29,10 @@ This will:
 - Create visualisation charts for each scenario
 - Save results to `carbon_dividend_results.md`
 
-### Running Single Scenario Analysis
-
-To analyse a specific year and carbon tax rate:
-
-```bash
-python carbon_dividend_analysis2.py
-```
-
-Edit the configuration variables at the top of the file:
-```python
-YEAR = 2026
-CARBON_TAX_RATE = 100  # £ per tonne of CO2
-```
-
 ## Output Files
 
 ### Markdown Reports
 - **carbon_dividend_results.md**: Complete statistical tables for all scenarios
-- **carbon_dividend_analysis_report.md**: Formatted report with analysis and interpretation
 
 ### Visualisations
 The analysis generates horizontal stacked bar charts showing income changes by decile:
@@ -123,29 +66,3 @@ The analysis uses:
 - **Households Gaining**: ~70% across all scenarios
 - **Average Gain**: £1,061-1,062 (£100/tonne) or £2,122-2,125 (£200/tonne)
 - **Average Loss**: £2,522-2,525 (£100/tonne) or £5,043-5,050 (£200/tonne)
-
-## Contributing
-
-Contributions are welcome! Please feel free to submit issues or pull requests.
-
-## License
-
-This project is open source. Please check with PolicyEngine regarding the use of their microsimulation model and data.
-
-## Acknowledgements
-
-- **PolicyEngine UK** for providing the microsimulation model and dataset
-- **UBI Center** for initial carbon tax modelling framework
-- Analysis conducted for policy research purposes
-
-## Contact
-
-For questions about this analysis, please open an issue in this repository.
-
-## Citation
-
-If you use this analysis in your research, please cite:
-```
-UK Carbon Tax and Dividend Analysis (2024)
-https://github.com/yourusername/carbon-dividend-uk
-```
